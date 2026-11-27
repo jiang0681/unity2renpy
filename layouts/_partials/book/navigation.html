@@ -1,0 +1,13 @@
+{{ $current := .page }}
+{{ $pages := partial "book/pages.html" $current }}
+{{ $prev := false }}{{ $next := false }}
+{{ range $i, $page := $pages }}
+  {{ if eq $page.RelPermalink $current.RelPermalink }}
+    {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+    {{ if lt $i (sub (len $pages) 1) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $previous := false }}{{ $following := false }}
+{{ with $prev }}{{ $previous = dict "RelPermalink" .RelPermalink "Title" (partial "book/title.html" .) }}{{ end }}
+{{ with $next }}{{ $following = dict "RelPermalink" .RelPermalink "Title" (partial "book/title.html" .) }}{{ end }}
+{{ partial "post-nav.html" (dict "PrevInSection" $previous "NextInSection" $following) | replaceRE "needEndHide " "" | safeHTML }}

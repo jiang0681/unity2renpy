@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ $pages := .RegularPagesRecursive }}
+  {{ $paginator := .Paginate $pages.ByDate.Reverse }}
+  <div class="home-main-flow">
+    <div class="home-category-bar category-in-bar">{{ partial "category-bar.html" . }}</div>
+    <main class="layout layout--home" id="content-inner">
+      <div class="home-layout-row">
+        <div id="home">
+          <div class="recent-posts" id="recent-posts">
+            {{ range $index, $post := $paginator.Pages }}{{ partial "post-card.html" (dict "page" $post "index" $index) }}{{ end }}
+            {{ partial "pagination.html" . }}
+          </div>
+        </div>
+        {{ partial "aside.html" . }}
+      </div>
+    </main>
+  </div>
+{{ end }}

@@ -1,0 +1,9 @@
+{{- $title := "" -}}
+{{- range . -}}
+  {{- if and (eq .Level 1) (not $title) -}}
+    {{- $title = .Title | plainify -}}
+  {{- else if and .Headings (not $title) -}}
+    {{- $title = partial "book/heading.html" .Headings -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

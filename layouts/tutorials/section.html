@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{ $root := site.GetPage site.Params.tutorial.root }}
+  {{ $index := .GetPage site.Params.tutorial.index | default ($root.GetPage site.Params.tutorial.index) }}
+  <meta http-equiv="refresh" content="0;url={{ $index.RelPermalink }}">
+  <main class="layout" id="content-inner"><a href="{{ $index.RelPermalink }}">打开全书目录</a></main>
+{{ end }}

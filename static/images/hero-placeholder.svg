@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="110" y1="0" x2="1460" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6d6dc"/><stop offset=".52" stop-color="#b7c7e5"/><stop offset="1" stop-color="#657692"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="170" y1="90" x2="1190" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffaf0" stop-opacity=".4"/><stop offset="1" stop-color="#e2eaff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="1110" y1="370" x2="1380" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56485e"/><stop offset="1" stop-color="#31344e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 250 -250 0 1000 282)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4d7" stop-opacity=".85"/><stop offset="1" stop-color="#fff4d7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+  <circle cx="1000" cy="278" r="100" fill="#fff0cf" fill-opacity=".76"/>
+  <path d="M0 518c186-64 335-57 491 8 158 65 301 52 450-6 224-87 433-69 659 23v357H0V518Z" fill="#596c86" fill-opacity=".54"/>
+  <path d="M0 626c229-68 434-44 605 19 196 72 358 63 524 5 177-61 333-57 471 14v236H0V626Z" fill="#44566f" fill-opacity=".66"/>
+  <path d="M151 92h1021v632H151z" fill="url(#glass)" stroke="#fffaf1" stroke-opacity=".72" stroke-width="15"/>
+  <path d="M659 99v619M158 405h1007" stroke="#fffaf1" stroke-opacity=".48" stroke-width="11"/>
+  <path d="M147 122c-59 108-67 452 0 566M1177 100c67 183 56 414-7 618" stroke="#f7b9c8" stroke-opacity=".66" stroke-width="46"/>
+  <path d="M0 745h1600v155H0z" fill="#4b4052" fill-opacity=".72"/>
+  <path d="M0 746h1600" stroke="#ffe7d0" stroke-opacity=".68" stroke-width="12"/>
+  <path d="m205 742 170-131 129 131H205ZM548 741l130-182 163 182H548ZM934 742l152-138 182 138H934Z" fill="#8295ae" fill-opacity=".64"/>
+  <path d="M1128 737c-36-42-56-93-57-151-2-102 57-170 146-170 88 0 144 72 138 171-3 57-20 107-57 150l-170 0Z" fill="url(#hair)"/>
+  <path d="M1181 443c0-59 31-95 75-95 47 0 76 37 76 96v48c0 49-30 82-76 82-46 0-75-34-75-83v-48Z" fill="#f0d1bf"/>
+  <path d="M1170 457c4-78 45-126 99-124 53 1 84 45 76 107-19-18-40-28-65-34-27 32-62 47-109 49l-1 32c-11-7-16-17-15-30Z" fill="#403c55"/>
+  <path d="M1231 492h11M1277 492h11M1242 526c10 7 20 7 30 0" stroke="#697087" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1144 627c47-39 98-52 151-38 56 15 94 68 107 157l14 154h-381l9-144c7-65 40-108 100-129Z" fill="#d9deec"/>
+  <path d="m1190 610 53 54 55-54 44 188h-196l44-188Z" fill="#f6e8df"/>
+  <path d="m1220 660 24 18 24-18-13 75h-22l-13-75Z" fill="#d38fa6"/>
+  <path d="m0 813 1600-17" stroke="#f7c8cf" stroke-opacity=".38" stroke-width="8"/>
+  <path d="m808 177 9 20 21 9-21 9-9 21-9-21-20-9 20-9 9-20ZM900 474l7 15 16 7-16 7-7 15-7-15-15-7 15-7 7-15Z" fill="#fff9e8" fill-opacity=".82"/>
+  <text x="194" y="670" fill="#fffaf4" fill-opacity=".68" font-family="sans-serif" font-size="22" letter-spacing="7">HERO IMAGE · REPLACE LATER</text>
+</svg>

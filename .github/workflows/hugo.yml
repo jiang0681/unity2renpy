@@ -1,0 +1,83 @@
+name: Hugo 构建与 GitHub Pages 部署
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hugo-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  HUGO_VERSION: 0.170.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: 获取源码和主题
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+          clean: false
+      - name: 安装 Hugo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/hugo-bin
+          curl --fail --location --retry 3 --output .cache/hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf .cache/hugo.tar.gz -C .cache/hugo-bin hugo
+          "$PWD/.cache/hugo-bin/hugo" version
+          echo "$PWD/.cache/hugo-bin" >> "$GITHUB_PATH"
+      - name: 获取 GitHub Pages 地址
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+      - name: 检查拉取请求
+        if: github.event_name == 'pull_request'
+        env:
+          PREVIEW_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: HUGO_PARAMS_SOLITUDE_SEARCH_LOCAL_CDN="${PREVIEW_URL}search.xml" hugo --gc --minify --panicOnWarning --printPathWarnings --baseURL "$PREVIEW_URL" --cacheDir "$PWD/.cache/hugo"
+      - name: 生成 GitHub Pages 网站
+        if: github.event_name != 'pull_request'
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}/
+        run: HUGO_PARAMS_SOLITUDE_SEARCH_LOCAL_CDN="${PAGES_URL}search.xml" hugo --gc --minify --panicOnWarning --printPathWarnings --baseURL "$PAGES_URL" --cacheDir "$PWD/.cache/hugo"
+      - name: 保存生成的网站
+        uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: public/
+          if-no-files-found: error
+          retention-days: 14
+      - name: 准备 GitHub Pages 发布文件
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public/
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: 发布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

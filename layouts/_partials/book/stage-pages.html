@@ -1,0 +1,11 @@
+{{- $intro := slice -}}{{- $chapters := slice -}}
+{{- range sort . "File.Path" "asc" -}}
+  {{- if ne .File.TranslationBaseName "目录" -}}
+    {{- if findRE site.Params.tutorial.chapter_pattern .File.TranslationBaseName -}}
+      {{- $chapters = $chapters | append . -}}
+    {{- else -}}
+      {{- $intro = $intro | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($intro | append $chapters) -}}

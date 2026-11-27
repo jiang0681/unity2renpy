@@ -1,0 +1,25 @@
+{{- $destination := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $siteURL := urls.Parse site.BaseURL -}}
+{{- $external := and (ne $url.Host "") (ne (lower $url.Host) (lower $siteURL.Host)) -}}
+{{- if and (eq $url.Host "") (not $url.IsAbs) (not (strings.HasPrefix $url.Path "#")) -}}
+  {{- $extension := path.Ext $url.Path -}}
+  {{- if eq $extension ".md" -}}
+    {{- with .Page.GetPage $url.Path -}}
+      {{- $destination = .RelPermalink -}}
+      {{- with $url.Fragment -}}{{- $destination = printf "%s#%s" $destination . -}}{{- end -}}
+    {{- else -}}
+      {{- errorf "文章 %s 中的章节链接无法解析：%s" .Page.File.Path .Destination -}}
+    {{- end -}}
+  {{- else if in (slice ".py" ".rpy") $extension -}}
+    {{- $filePath := path.Join .Page.File.Dir $url.Path -}}
+    {{- $root := site.GetPage site.Params.tutorial.root -}}
+    {{- if strings.HasPrefix .Page.Path (printf "%s/" $root.Path) -}}
+      {{- $relativeDir := strings.TrimPrefix $root.Path (path.Dir .Page.Path) -}}
+      {{- $filePath = path.Join $root.RelPermalink $relativeDir $url.Path -}}
+    {{- end -}}
+    {{- $destination = relURL (printf "/%s" (strings.TrimPrefix "/" $filePath)) -}}
+    {{- with $url.Fragment -}}{{- $destination = printf "%s#%s" $destination . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>

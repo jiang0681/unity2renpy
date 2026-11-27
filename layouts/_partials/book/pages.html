@@ -1,0 +1,9 @@
+{{- $cfg := site.Params.tutorial -}}
+{{- $root := site.GetPage $cfg.root -}}
+{{- $contents := partial "book/contents.html" . -}}
+{{- $pages := slice $contents.index -}}
+{{- range $dir, $items := $contents.stages -}}
+  {{- $pages = $pages | append ($root.GetPage (path.Join $dir "目录.md")) -}}
+  {{- $pages = $pages | append (partial "book/stage-pages.html" $items) -}}
+{{- end -}}
+{{- return ($pages | append $contents.appendices) -}}

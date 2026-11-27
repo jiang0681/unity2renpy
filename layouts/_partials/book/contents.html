@@ -1,0 +1,15 @@
+{{- $cfg := site.Params.tutorial -}}
+{{- $root := site.GetPage $cfg.root -}}
+{{- $index := $root.GetPage $cfg.index -}}
+{{- $stages := dict -}}
+{{- $appendices := slice -}}
+{{- range sort $root.RegularPagesRecursive "File.Path" "asc" -}}
+  {{- if strings.HasPrefix .Path (printf "%s/" (path.Join $root.Path $cfg.chapters)) -}}
+    {{- $dir := path.Dir .Path -}}
+    {{- $items := index $stages $dir | default slice -}}
+    {{- $stages = merge $stages (dict $dir ($items | append .)) -}}
+  {{- else if ne .RelPermalink $index.RelPermalink -}}
+    {{- $appendices = $appendices | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "index" $index "stages" $stages "appendices" $appendices) -}}

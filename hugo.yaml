@@ -1,0 +1,165 @@
+baseURL: ""
+relativeURLs: false
+canonifyURLs: true
+title: YING 的小站
+locale: zh-CN
+defaultContentLanguage: zh-cn
+timeZone: Asia/Shanghai
+hasCJKLanguage: true
+enableRobotsTXT: true
+disableAliases: false
+
+theme: solitude
+
+module:
+  mounts:
+    - source: content/_index.md
+      target: content
+    - source: content/games
+      target: content/posts/games
+    - source: content/about
+      target: content/about
+    - source: content/posts
+      target: content/posts
+    - source: content/tutorials
+      target: content/posts/tutorials
+    - source: content/unity2renpy_skill
+      target: content/posts/tutorials/unity2renpy
+    - source: content/unity2renpy_skill/materials/code
+      target: static/tutorials/unity2renpy/materials/code
+    - source: content/unity2renpy_skill/scripts
+      target: static/tutorials/unity2renpy/scripts
+    - source: static
+      target: static
+
+permalinks:
+  - pattern: /:sections[1:]/:contentbasename/
+    target:
+      path: /posts/tutorials/**
+      kind: page
+  - pattern: /:sections[1:]/
+    target:
+      path: /posts/tutorials{,/**}
+      kind: section
+  - pattern: /games/:slug/
+    target:
+      path: /posts/games/**
+      kind: page
+
+pagination:
+  pagerSize: 8
+
+outputs:
+  home: [HTML, RSS, Search, Links, Appearance]
+  section: [HTML, RSS]
+  taxonomy: [HTML, RSS]
+  term: [HTML, RSS]
+
+markup:
+  goldmark:
+    renderHooks:
+      image:
+        useEmbedded: fallback
+      link:
+        useEmbedded: fallback
+
+params:
+  appearance:
+    background: /images/site-background.jpg
+  tutorial:
+    cover_background: images/tutorial-background.avif
+    root: /posts/tutorials/unity2renpy
+    index: 目录.md
+    chapters: chapters
+    chapter_pattern: '^[0-9]{2}_'
+  description: YING 的个人 Galgame 移植主页。记录喜欢的故事，也把它们带到更多屏幕上。
+  author:
+    name: YING
+    avatar: &site_avatar /images/avatar.jpg
+  solitude:
+    nav:
+      right:
+        random: false
+        custom:
+          - id: book-directory-button
+            name: 目录
+            title: 阅读目录
+            icon: fas fa-book-open
+            url: /tutorials/
+    theme_color:
+      light: "#b18b5c"
+      dark: "#e3c99f"
+      nav_hover_text:
+        light: "#33281b"
+        dark: "#33281b"
+    extends:
+      head:
+        - '<link rel="stylesheet" href="/appearance.css">'
+      body:
+        - '<script defer src="/book-navigation.js"></script>'
+        - '<script defer src="/external-links.js"></script>'
+    site:
+      name:
+        class: text
+        custom: YING 的小站
+      icon: /favicon.svg
+    post:
+      meta:
+        locate: false
+      default:
+        locate: ""
+        copyright:
+          author: *site_avatar
+    hometop:
+      enable: true
+      banner:
+        title: 把喜欢的故事，带到更多屏幕。
+        desc: YING 的个人 Galgame 移植企划与作品档案。
+    search:
+      enable: true
+      type: local
+    aside:
+      toc:
+        page: true
+      home:
+        noSticky: about
+        Sticky: ""
+      page:
+        noSticky: about
+        Sticky: ""
+      my_card:
+        author:
+          img: *site_avatar
+        description: YING 的个人 Galgame 移植企划。
+        content: 喵喵喵？
+        witty_words:
+          - 你在看什么喵？
+    comment:
+      use: false
+    footer:
+      information:
+        author: *site_avatar
+        left: []
+        right:
+          - name: RSS
+            url: /index.xml
+            icon: fas fa-rss
+
+menus:
+  main:
+    - name: 首页
+      url: /
+      weight: 10
+    - name: 作品
+      url: /games/
+      weight: 20
+    - name: 教程
+      pageRef: /posts/tutorials/unity2renpy/目录
+      weight: 30
+
+outputFormats:
+  Appearance:
+    mediaType: text/css
+    baseName: appearance
+    isPlainText: true
+    notAlternative: true
