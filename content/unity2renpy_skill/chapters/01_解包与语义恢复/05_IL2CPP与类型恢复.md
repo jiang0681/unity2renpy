@@ -37,7 +37,7 @@ title: 05｜IL2CPP、缺失类型树与近似代码恢复
 
 ## Cpp2IL + ILSpy 配合命令参考
 
-以黄金蝶案例（Unity 6000.3.18f1、Metadata 39）中用过的接口形式为例，跑之前把变量换成你自己的路径，并先看 `--help`：
+以扬羽蝶案例（Unity 6000.3.18f1、Metadata 39）中用过的接口形式为例，跑之前把变量换成你自己的路径，并先看 `--help`：
 
 ```powershell
 & $Cpp2IL --help
@@ -49,7 +49,7 @@ title: 05｜IL2CPP、缺失类型树与近似代码恢复
 & $Ilspy (Join-Path $RecoveredDlls 'Assembly-CSharp.dll') -p -o $ReadableCSharp -r $RecoveredDlls
 ```
 
-> 黄金蝶的实操踩坑经验：当时部分剧本对象其实能直接导出完整 JSON，但全量 typed probe 曾因为内存和布局问题中途挂掉；而 Cpp2IL 日志打印“全部方法完成输出”只代表工具跑完了，**不代表每个方法恢复得都 100% 准确**。
+> 扬羽蝶的实操踩坑经验：当时部分剧本对象其实能直接导出完整 JSON，但全量 typed probe 曾因为内存和布局问题中途挂掉；而 Cpp2IL 日志打印“全部方法完成输出”只代表工具跑完了，**不代表每个方法恢复得都 100% 准确**。
 
 ## 怎么判断一段“近似 C#”靠不靠谱？
 

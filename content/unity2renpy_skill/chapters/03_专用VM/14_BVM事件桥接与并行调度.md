@@ -54,6 +54,6 @@ sequenceDiagram
 
 ## Ren’Py 侧怎么接最干净？
 
-可以在主循环里按事件类型分派（参考 [白鹭 script.rpy](../../materials/code/blyy_manosaba/script.rpy) 调 `vm.next_event()` 分派对话、选择、地图和证物），也可以借助黄金蝶 [kg_begin / kg_end](../../materials/code/koganeisou/runtime/story.rpy) 的共同时间契约。核心原则不变：**界面渲染和预读只读状态，绝不改剧情变量**。
+可以在主循环里按事件类型分派（参考 [白鹭 script.rpy](../../materials/code/blyy_manosaba/script.rpy) 调 `vm.next_event()` 分派对话、选择、地图和证物），也可以借助扬羽蝶 [kg_begin / kg_end](../../materials/code/koganeisou/runtime/story.rpy) 的共同时间契约。核心原则不变：**界面渲染和预读只读状态，绝不改剧情变量**。
 
 验收时重点测 6 个场景：同组“声音 + 移动 + 对白”、无对白纯演出、带延迟的轨道、跨句异步动画、按住快进、动画播到一半打开菜单暂停。

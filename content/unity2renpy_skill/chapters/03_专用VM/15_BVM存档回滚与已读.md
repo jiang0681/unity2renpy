@@ -45,7 +45,7 @@ title: 15｜路线 B：存档、Ren’Py 回滚（Rollback）与已读
 
 * **动画冷读**：别存上次运行时的系统时间戳（`time.time()`），重开游戏时钟全变了！只存**动画已经播了多少秒（`elapsed`）**，读档后以新进程当前时间为基准接着算。
 * **存档越来越大怎么查**：哪怕你没直接存大对象，只要某个被回滚日志引用的对象顺藤摸瓜挂着整张剧本表或显示对象，每次点鼠标存档都会暴涨。
-  * 轻量场景与时钟恢复写法，看黄金蝶的 [kogane_scene.py](../../materials/code/koganeisou/kogane_scene.py)、[kogane_story.py](../../materials/code/koganeisou/kogane_story.py) 和 [stage.rpy](../../materials/code/koganeisou/runtime/presentation/stage.rpy)；
+  * 轻量场景与时钟恢复写法，看扬羽蝶的 [kogane_scene.py](../../materials/code/koganeisou/kogane_scene.py)、[kogane_story.py](../../materials/code/koganeisou/kogane_story.py) 和 [stage.rpy](../../materials/code/koganeisou/runtime/presentation/stage.rpy)；
   * 底层 VM 需要存大块内存时，可参考 SoftPal 的写入时复制共享页 [port_memory.py](../../materials/code/softpal/port_memory.py)（改副本绝不影响旧快照）。
 
 ## 必跑验收（一定要关进程冷读！）

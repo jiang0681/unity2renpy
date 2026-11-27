@@ -46,7 +46,7 @@ label home:
 
 ## 推荐的 `game/` 目录拆分（别全塞进 `script.rpy`）
 
-Ren’Py 会自动扫描 `game/` 下的所有子目录 `.rpy` 文件，按职责拆开，以后改台词、换立绘、修 UI 互不打架（范例见 [黄金蝶场景](../../materials/code/koganeisou/story/chapters/chapter01/scene_02.rpy) 与 [中文译文](../../materials/code/koganeisou/tl/schinese/story/chapters/chapter01/scene_02.rpy)）：
+Ren’Py 会自动扫描 `game/` 下的所有子目录 `.rpy` 文件，按职责拆开，以后改台词、换立绘、修 UI 互不打架（范例见 [扬羽蝶场景](../../materials/code/koganeisou/story/chapters/chapter01/scene_02.rpy) 与 [中文译文](../../materials/code/koganeisou/tl/schinese/story/chapters/chapter01/scene_02.rpy)）：
 
 | `game/` 内的路径 | 放什么 |
 | --- | --- |

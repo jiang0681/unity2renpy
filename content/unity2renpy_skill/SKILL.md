@@ -35,8 +35,8 @@ description: 规划与执行 Unity Galgame 到 Ren’Py 的完整移植（含路
 
 | 你现在要干什么 | 直接看这里 |
 | --- | --- |
-| 刚拿到原作目录，分不清 Mono/IL2CPP 和资源在哪 | 先跑 `scripts/inspect_unity_game.py`，再看 [02 引擎识别](chapters/01_解包与语义恢复/02_Unity与剧情框架识别.md)、[03 静态资源解包](chapters/01_解包与语义恢复/03_静态资源解包.md) |
-| 新开项目，建规范工作目录 | 跑 `scripts/init_workspace.py`，参考 [01 工作区与证据](chapters/00_开工准备/01_工作区与证据.md)、[工作目录实例](materials/工作目录实例.md) |
+| 刚拿到原作目录，分不清 Mono/IL2CPP 和资源在哪 | 先跑 [`scripts/inspect_unity_game.py`](scripts/inspect_unity_game.py)，再看 [02 引擎识别](chapters/01_解包与语义恢复/02_Unity与剧情框架识别.md)、[03 静态资源解包](chapters/01_解包与语义恢复/03_静态资源解包.md) |
+| 新开项目，建规范工作目录 | 跑 [`scripts/init_workspace.py`](scripts/init_workspace.py)，参考 [01 工作区与证据](chapters/00_开工准备/01_工作区与证据.md)、[工作目录实例](materials/工作目录实例.md) |
 | 反编译游戏代码、找剧本怎么执行 | Mono 看 [04 Mono 反编译](chapters/01_解包与语义恢复/04_Mono反编译与行为追踪.md)；IL2CPP 看 [05 IL2CPP 与类型恢复](chapters/01_解包与语义恢复/05_IL2CPP与类型恢复.md) |
 | 只抠出了台词，但分支、条件、跳转全丢了 | [06 剧本定位与语义恢复](chapters/01_解包与语义恢复/06_剧本定位与语义恢复.md)、[07 中间格式与身份契约](chapters/01_解包与语义恢复/07_中间格式与身份契约.md) |
 | 纠结选路线 A 还是路线 B | [00 目标与路线选择](chapters/00_开工准备/00_目标与路线选择.md)、[36 两条路线的同题示例](chapters/08_查阅与示例/36_两条路线的同题示例.md) |
@@ -44,10 +44,10 @@ description: 规划与执行 Unity Galgame 到 Ren’Py 的完整移植（含路
 | 写路线 B 的专用 VM 解释器 | [12 架构与加载](chapters/03_专用VM/12_BVM架构与数据加载.md)、[13 表达式与控制流](chapters/03_专用VM/13_BVM表达式与控制流.md)、[14 事件与并行](chapters/03_专用VM/14_BVM事件桥接与并行调度.md) |
 | 读档跳句、重播音效、滚轮回滚乱套 | [15 VM 存档回滚与已读](chapters/03_专用VM/15_BVM存档回滚与已读.md)、[34 故障索引](chapters/08_查阅与示例/34_故障与反例索引.md) |
 | 立绘位置偏、缩放错、转场黑屏、音视频异常 | [阶段 04 演出与界面](chapters/04_演出与界面/目录.md)、[34 故障索引](chapters/08_查阅与示例/34_故障与反例索引.md) |
-| 校验对白 ID 唯一性、检查漏翻 | 跑 `scripts/verify_say_ids.py`，参考 [21 文本与多语言](chapters/04_演出与界面/21_文本格式与多语言.md) |
+| 校验对白 ID 唯一性、检查漏翻 | 跑 [`scripts/verify_say_ids.py`](scripts/verify_say_ids.py)，参考 [21 文本与多语言](chapters/04_演出与界面/21_文本格式与多语言.md) |
 | 复刻原作 UI、按钮热区、手柄/触屏输入 | [22 UI 复刻](chapters/04_演出与界面/22_UI结构与视觉复刻.md)、[23 功能页](chapters/04_演出与界面/23_菜单设置历史与鉴赏.md)、[24 输入与动效](chapters/04_演出与界面/24_输入焦点与动效时序.md) |
 | 查卡顿/爆内存、压缩瘦身、桌面/安卓打包 | [调试与性能](chapters/05_调试与性能/目录.md)、[资源优化](chapters/06_资源整理与优化/目录.md)、[打包与维护](chapters/07_打包与维护/目录.md) |
-| 快速定位随书大源码里的关键函数 | [案例索引（含行号）](materials/案例索引.md)、[黄金蝶阅读实例](materials/黄金蝶阅读实例.md) |
+| 快速定位随书大源码里的关键函数 | [案例索引（含行号）](materials/案例索引.md)、[扬羽蝶阅读实例](materials/扬羽蝶阅读实例.md) |
 | 维护本书、查版本接口和证据边界 | [BOOK_META](BOOK_META.md)、[Ren’Py 接口说明](materials/RenPy接口说明.md)、[35 来源与证据边界](chapters/08_查阅与示例/35_来源与证据边界.md) |
 
 ## 8 条不可违背的工程红线
@@ -66,5 +66,5 @@ description: 规划与执行 Unity Galgame 到 Ren’Py 的完整移植（含路
 ## 推荐的工程组织方式
 
 * **工作区布局**：根目录按 `<项目名>_Rebuild` 建 `renpy/`、`resources/`（原版放 `raw/`，导出放 `extracted/`）、`reference/`、`tools/`、`branding/`、`backups/`、`notebook/`、`cache/`（Git 忽略）。详见 [第 01 章](chapters/00_开工准备/01_工作区与证据.md)。
-* **游戏代码拆分**：参考 [黄金蝶阅读实例](materials/黄金蝶阅读实例.md)——正文按“章节/场景”分文件，译文放同路径 `tl/`；人物立绘、背景、CG、动作、UI 页面各按职责分小文件，别把整部戏几万行塞进一个大文件。
-* **怎么借用随书源码**：黄金蝶用作主范例；白鹭 Manosaba、SoftPal、GAL PRO MASTER、自有 Manosaba 按具体技术难点按需参考（比如 VM 控制流、共享快照、按需 ZIP 读取），引用前先核对 Ren’Py 版本和依赖。
+* **游戏代码拆分**：参考 [扬羽蝶阅读实例](materials/扬羽蝶阅读实例.md)——正文按“章节/场景”分文件，译文放同路径 `tl/`；人物立绘、背景、CG、动作、UI 页面各按职责分小文件，别把整部戏几万行塞进一个大文件。
+* **怎么借用随书源码**：扬羽蝶用作主范例；白鹭 Manosaba、SoftPal、GAL PRO MASTER、自有 Manosaba 按具体技术难点按需参考（比如 VM 控制流、共享快照、按需 ZIP 读取），引用前先核对 Ren’Py 版本和依赖。

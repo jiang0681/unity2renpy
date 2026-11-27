@@ -17,15 +17,15 @@ title: 编写、维护与分发说明
 ## 写作风格与结构规范
 
 1. **说人话，给画面**：少用抽象名词堆叠，每个关键概念尽量配“在文件夹或代码里具体长什么样”和“不这么做会踩什么坑”。
-2. **命名解耦**：正文讲通用方法时使用通用路径和占位名（如 `resources/raw/`、`resources/extracted/`）；引用黄金蝶或其他工程源码时保留其真实类名和路径（如 `KGImage`、`exact_full`），并明确标注属于哪个案例。
+2. **命名解耦**：正文讲通用方法时使用通用路径和占位名（如 `resources/raw/`、`resources/extracted/`）；引用扬羽蝶或其他工程源码时保留其真实类名和路径（如 `KGImage`、`exact_full`），并明确标注属于哪个案例。
 3. **自包含与导航完整**：每章顶部保留全书目录、阶段目录和上下章链接，所有相对链接必须指向本目录内部文件。
 4. **大源码给行号锚点**：`materials/code/` 下超过 50 KiB 的源码文件，在 `materials/案例索引.md` 中列出关键函数名与行号区间，方便人和 Agent 局部精读；更新代码快照后同步更新行号。
 5. **通用脚本保持零第三方依赖**：`scripts/` 下的 Python 工具脚本优先使用 Python 标准库，确保开箱即用，并提供 `--help` 说明。
 
 ## 打包与分发检查清单
 
-分发压缩包时以 `port-unity-galgame-to-renpy/` 为唯一顶层目录，与 `SKILL.md` 中的 `name` 一致，包含：
-* `SKILL.md`（注意大写文件名）、`目录.md`、`BOOK_META.md`
+分发压缩包时以 `port-unity-galgame-to-renpy/` 为唯一顶层目录，与 [`SKILL.md`](SKILL.md) 中的 `name` 一致，包含：
+* [`SKILL.md`](SKILL.md)（注意大写文件名）、[`目录.md`](目录.md)、`BOOK_META.md`
 * `chapters/`、`materials/`、`scripts/`
 
 打包前确认 4 件事：

@@ -28,7 +28,7 @@ title: 09｜路线 A：人工改写原生 RPY
 5. **每句台词配写死的 `id`**：把原程序的 PC 位置记在离线来源表里，别只靠正文里的注释对账。
 6. **逐场验收**：每改完一场戏，测一遍分支、语音、动画和滚轮回滚，再接下一场。
 
-## 真实案例长什么样（黄金蝶）
+## 真实案例长什么样（扬羽蝶）
 
 下面这段来自随书源码 [chapter01/scene_02.rpy](../../materials/code/koganeisou/story/chapters/chapter01/scene_02.rpy)，一眼就能看懂正文多清爽：
 
@@ -76,4 +76,4 @@ label after_investigation:
 * **别为了“好看”删掉保护逻辑**：比如同槽位换图时的防闪烁保护、必要的 `kg_end` 等待，删了看似代码变短，一跑就穿帮。
 * **验收**：对着原场景核对台词、分支、语音、图层顺序和最终停在屏幕上的立绘；再专门试一次“滚轮回滚到选项前 → 改选另一条线”，确认变量跟着撤回、能正常走新路线。
 
-参考源码：[scene_02.rpy](../../materials/code/koganeisou/story/chapters/chapter01/scene_02.rpy)、[main.rpy](../../materials/code/koganeisou/main.rpy)、[native_images.rpy](../../materials/code/koganeisou/native_images.rpy)，完整阅读指南见 [黄金蝶阅读实例](../../materials/黄金蝶阅读实例.md)。
+参考源码：[scene_02.rpy](../../materials/code/koganeisou/story/chapters/chapter01/scene_02.rpy)、[main.rpy](../../materials/code/koganeisou/main.rpy)、[native_images.rpy](../../materials/code/koganeisou/native_images.rpy)，完整阅读指南见 [扬羽蝶阅读实例](../../materials/扬羽蝶阅读实例.md)。
